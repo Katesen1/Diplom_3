@@ -32,13 +32,24 @@ class OrderPage(BasePage):
         return self.get_element_text(LocatorOrder.COUNTER_TODAY_ORDER)
     
     def get_done_orders_text(self):
-        return self.get_element_text(LocatorOrder.LIST_OF_ORDERS)
+        return self.get_element_text(LocatorOrder.IN_WORK)
     
     def get_number_of_order_text(self):
-        return f'0+{int(self.get_element_text(LocatorOrder.NUMBER_OF_ORDER))}'
+        return '0'+(self.get_element_text(LocatorOrder.NUMBER_OF_ORDER))
     
     def click_constructor(self):
         self.click_element(LocatorMain.CONSTRUCTOR)
 
     def click_orders_feed(self):
         self.click_element(LocatorMain.ORDER_FEED)
+    
+    def create_and_close_modal(self):
+        self.click_constructor()
+        self.create_order('bun')
+        self.create_order('sauce')
+        self.create_order('filling')
+        self.click_order_button()
+        self.wait.until(EC.invisibility_of_element_located(LocatorOrder.ORDER_LOADER_IMG))
+        self.wait_for_element_clickable(LocatorOrder.BUTTON_CLOSE_MODAL).click()
+        self.wait.until(EC.invisibility_of_element_located(LocatorOrder.MODAL_OVERLAY))
+        self.click_orders_feed()

@@ -16,13 +16,16 @@ class LocatorMain:
 class LocatorOrder:
     COUNTER_ALL_ORDER = (By.XPATH, "//p[contains(@class, 'OrderFeed_number') and preceding-sibling::p[contains(text(), 'Выполнено за все время')]]")
     COUNTER_TODAY_ORDER = (By.XPATH, "//p[contains(@class, 'OrderFeed_number') and preceding-sibling::p[contains(text(), 'Выполнено за сегодня')]]")
-    LIST_OF_ORDERS = (By.XPATH, ".//ul[contains(@class, 'OrderFeed_orderList')]")
+    IN_WORK = (By.XPATH, ".//ul[contains(@class, 'OrderFeed_orderListReady')]")
     BUTTON_ORDER = (By.XPATH, ".//button[text()='Оформить заказ']")
     NUMBER_OF_ORDER = (By.XPATH, ".//h2[contains(@class, 'Modal_modal__title')]")
     BUTTON_CLOSE_MODAL = (By.XPATH, ".//button[contains(@class, 'Modal_modal__close')]")
-    
+    ORDER_LOADER_IMG = (By.XPATH, ".//img[contains(@class, 'Modal_modal__loading')]")
+    MODAL_OVERLAY = (By.XPATH, ".//div[contains(@class, 'Modal_modal_overlay')]")
+    TEXT_IN_WORK = (By.XPATH, ".//li[text()='Все текущие заказы готовы!']")
+
 class AuthorizeUser:   
     BUTTON_LOGIN_TO_ACCOUNT = (By.XPATH, ".//button[text()='Войти в аккаунт']")
     FIELD_EMAIL = (By.XPATH, ".//input[@name='name']")
     FIELD_PASSWORD = (By.XPATH, ".//input[@name='Пароль']")
-    BUTTON_LOGIN = (By.XPATH, ".//button(text()='Войти')")
+    BUTTON_LOGIN = (By.XPATH, ".//button[text()='Войти']")

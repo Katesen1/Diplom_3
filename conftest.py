@@ -1,6 +1,7 @@
 from selenium import webdriver
-from pages.order_feed import OrderPage
 from locators import AuthorizeUser
+from selenium.webdriver.support import expected_conditions as EC
+from selenium.webdriver.support.wait import WebDriverWait
 import pytest
 import const
 import requests
@@ -17,21 +18,21 @@ def driver(request):
 
 @pytest.fixture
 def authorized_driver(driver: webdriver.Remote):
-    payload = {"name": 'Evgenia', "email": 'belova15@yandex.ru', "password": '123456'}
-    requests.post(const.BASE_URL + const.CREATE_USER_HANDLE, data=payload)
-    # получить токен
-    driver.find_element(AuthorizeUser.BUTTON_LOGIN_TO_ACCOUNT).click()
-    driver.find_element(AuthorizeUser.FIELD_EMAIL).send_keys('belova15@yandex.ru')
-    driver.find_element(AuthorizeUser.FIELD_PASSWORD).send_keys('123456')
-    driver.find_element(AuthorizeUser.BUTTON_LOGIN).click()
+    email = 'kittycatty6@yandex.ru'
+    password = '123456'
+    name = 'Jane'
+    payload = {"name": name, "email": email, "password": password}
+    response = requests.post(const.BASE_URL + const.CREATE_USER_HANDLE, data=payload)
+    token = response.json()['accessToken']
+    driver.get(const.BASE_URL+const.LOGIN_URL)
+    wait = WebDriverWait(driver, 5)
+    wait.until(EC.presence_of_element_located(AuthorizeUser.FIELD_EMAIL))
+    driver.find_element(*AuthorizeUser.FIELD_EMAIL).send_keys(email)
+    driver.find_element(*AuthorizeUser.FIELD_PASSWORD).send_keys(password)
+    login_page_url = driver.current_url
+    driver.find_element(*AuthorizeUser.BUTTON_LOGIN).click()
+    wait.until(EC.url_changes(login_page_url))
     yield driver
-    # удалить с токеном
+    requests.delete(const.BASE_URL+const.DELETE_USER_HANDLE, headers={'Authorization': token})
 
-@pytest.fixture
-def create_order(driver: webdriver.Remote):
-    driver.get(const.BASE_URL)
-    page = OrderPage(driver)
-    page.create_order('bun')
-    page.create_order('sauce')
-    page.create_order('filling')
-    yield create_order
+

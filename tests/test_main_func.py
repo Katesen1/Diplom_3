@@ -2,7 +2,6 @@ from pages.main_func import MainPage
 from locators import LocatorMain
 from selenium import webdriver
 import const
-import pytest
 import allure
 
 class TestMain:

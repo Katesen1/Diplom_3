@@ -6,7 +6,7 @@ import allure
 class BasePage:
     def __init__(self, driver: webdriver.Remote):
         self.driver = driver
-        self.wait = WebDriverWait(driver, 5)
+        self.wait = WebDriverWait(driver, 10)
 
     @allure.step("Ожидание видимости элемента {locator}")
     def wait_for_element_visible(self, locator):
