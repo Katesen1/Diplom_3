@@ -1,0 +1,5 @@
+BASE_URL = 'https://stellarburgers.education-services.ru/'
+FEED_URL = 'feed'
+LOGIN_URL = 'login'
+DELETE_USER_HANDLE = 'api/auth/user'
+CREATE_USER_HANDLE = 'api/auth/register'
