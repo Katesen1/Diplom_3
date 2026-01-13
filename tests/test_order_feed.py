@@ -3,7 +3,6 @@ from locators import LocatorOrder
 from selenium import webdriver
 from selenium.webdriver.support import expected_conditions as EC
 import const
-import time
 import allure
 
 class TestOrder:
@@ -34,13 +33,12 @@ class TestOrder:
         page.create_order('sauce')
         page.create_order('filling')
         page.click_order_button()
-        page.wait.until(EC.invisibility_of_element_located(LocatorOrder.ORDER_LOADER_IMG))
+        page.wait_for_element_invisible(LocatorOrder.ORDER_LOADER_IMG)
         num_of_order = page.get_number_of_order_text()
         page.wait_for_element_clickable(LocatorOrder.BUTTON_CLOSE_MODAL).click()
-        page.wait.until(EC.invisibility_of_element_located(LocatorOrder.MODAL_OVERLAY))
+        page.wait_for_element_invisible(LocatorOrder.MODAL_OVERLAY)
         page.click_orders_feed()
-        page.wait.until(EC.invisibility_of_element_located(LocatorOrder.TEXT_IN_WORK))
-        time.sleep(2)
+        page.wait.until(lambda driver: num_of_order in page.get_done_orders_text())
         list = page.get_done_orders_text()
         assert num_of_order in list
         

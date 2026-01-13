@@ -5,19 +5,20 @@ import const
 import allure
 
 class TestMain:
+
     @allure.title("Проверка перехода по клику на Коструктор")
     def test_click_constructor(self, driver: webdriver.Remote):
         page = MainPage(driver)
         driver.get(const.BASE_URL+const.FEED_URL)
         page.click_constructor()
-        assert driver.current_url == const.BASE_URL
+        assert page.get_current_url() == const.BASE_URL
     
     @allure.title("Проверка перехода по клику на Ленту заказов")
     def test_click_orders_feed(self, driver: webdriver.Remote):
         page = MainPage(driver)
         driver.get(const.BASE_URL)
         page.click_orders_feed()
-        assert driver.current_url == const.BASE_URL+const.FEED_URL
+        assert page.get_current_url() == const.BASE_URL+const.FEED_URL
 
     @allure.title("Проверка появления всплывающего окна при клике на булку")
     def test_click_bun(self, driver: webdriver.Remote):

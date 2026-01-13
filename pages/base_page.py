@@ -16,9 +16,26 @@ class BasePage:
     def wait_for_element_clickable(self, locator):
         return self.wait.until(EC.element_to_be_clickable(locator))
     
+    @allure.step("Ожидание появления элемента")
+    def wait_presence_of_element_located(self, locator):
+        return self.wait.until(EC.presence_of_element_located(locator))
+
+    @allure.step("Ожидание исчезновения элемента")
+    def wait_for_element_invisible(self, locator):
+        return self.wait.until(EC.invisibility_of_element_located(locator))
+
+    @allure.step("Найти элемент")
     def find_element(self, locator):
         return self.driver.find_element(*locator)
     
+    @allure.step("Ожидание смены урлов")
+    def wait_until_url_changes(self, url):
+        return self.wait.until(EC.url_changes(url))
+    
+    @allure.step("Получить текущий урл")
+    def get_current_url(self):
+        return self.driver.current_url
+
     @allure.step("Скролл к элементу")
     def scroll_to_element(self, element):
         self.driver.execute_script("arguments[0].scrollIntoView({block: 'center'});", element)
@@ -43,6 +60,7 @@ class BasePage:
         element = self.wait_for_element_visible(locator)
         return element.text
     
+    @allure.step("Перетаскивание объекта")
     def drag_and_drop(self, source_element, target_element):
         # Для firefox не работает ни один из способов ниже
         # actions.drag_and_drop(source_element, target_element).perform()
@@ -70,3 +88,5 @@ class BasePage:
         target.dispatchEvent(dropEvent);
         """
         self.driver.execute_script(js, source_element, target_element)
+
+  
